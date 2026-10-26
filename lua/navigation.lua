@@ -2,6 +2,17 @@ local vim = vim
 local M = {}
 
 M.setup = function()
+  -- insert mode navigation
+	vim.cmd([[
+        inoremap <C-i> <C-o>i
+        inoremap <C-b> <C-o>h
+        inoremap <C-f> <C-o>l
+        inoremap <M-b> <C-o>b
+        inoremap <M-f> <C-o>w
+        inoremap <C-p> <C-o>k
+        inoremap <C-n> <C-o>l
+    ]])
+
 	vim.cmd([[
         nnoremap <C-w><C-o> :only<CR>
         nnoremap <C-w><C-n> <C-w>j
