@@ -181,6 +181,13 @@ local lsp_configs = {
 	["ts_ls"] = {},
 	["rust_analyzer"] = {},
 	["clangd"] = {},
+	["gopls"] = {
+    analyses = {
+      unusedparams = true,
+    },
+    staticcheck = true,
+    gofumpt = true,
+  },
   ["neocmake"] = {}
 }
 
