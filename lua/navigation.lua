@@ -2,7 +2,7 @@ local vim = vim
 local M = {}
 
 M.setup = function()
-  -- insert mode navigation
+	-- insert mode navigation
 	vim.cmd([[
         inoremap <C-i> <C-o>i
         inoremap <C-b> <C-o>h

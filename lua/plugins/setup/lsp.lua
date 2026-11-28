@@ -182,24 +182,24 @@ local lsp_configs = {
 	["rust_analyzer"] = {},
 	["clangd"] = {},
 	["gopls"] = {
-    analyses = {
-      unusedparams = true,
-    },
-    staticcheck = true,
-    gofumpt = true,
-  },
-  ["neocmake"] = {}
+		analyses = {
+			unusedparams = true,
+		},
+		staticcheck = true,
+		gofumpt = true,
+	},
+	["neocmake"] = {},
 }
 
 local servers = {}
 
 for server_name, _ in pairs(lsp_configs) do
-  table.insert(servers, server_name)
+	table.insert(servers, server_name)
 end
 
-require("mason").setup({
-  ensure_installed = servers,
-})
+require("mason").setup {
+	ensure_installed = servers,
+}
 
 for server_name, server_conf in pairs(lsp_configs) do
 	local conf = {}
