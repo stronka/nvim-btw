@@ -2,14 +2,14 @@ local vim = vim
 
 local oil = require("oil")
 oil.setup {
-	default_file_explorer = true,
-	columns = {
-		"mtime",
-		"icon",
-	},
-	view_options = {
-		show_hidden = true,
-	},
+  default_file_explorer = true,
+  columns = {
+    "mtime",
+    "icon",
+  },
+  view_options = {
+    show_hidden = true,
+  },
 }
 
 local is_sidebar_focused = false
@@ -21,46 +21,46 @@ vim.g.NERDTreeShowHidden = true
 vim.g.NERDTreeMinimalUI = true
 
 local on_focus_leave = function()
-	is_sidebar_focused = false
+  is_sidebar_focused = false
 
-	if sidebar_aucmd then
-		vim.api.nvim_del_autocmd(sidebar_aucmd)
-		sidebar_aucmd = nil
-	end
+  if sidebar_aucmd then
+    vim.api.nvim_del_autocmd(sidebar_aucmd)
+    sidebar_aucmd = nil
+  end
 end
 
 local on_focus_enter = function()
-	is_sidebar_focused = true
+  is_sidebar_focused = true
 
-	sidebar_aucmd = vim.api.nvim_create_autocmd({ "BufLeave" }, {
-		callback = on_focus_leave,
-		group = sidebar_augroup,
-	})
+  sidebar_aucmd = vim.api.nvim_create_autocmd({ "BufLeave" }, {
+    callback = on_focus_leave,
+    group = sidebar_augroup,
+  })
 end
 
 vim.keymap.set("n", "<leader>ts", function()
-	if not is_sidebar_focused then
-		vim.api.nvim_command("NERDTreeFocus")
-		on_focus_enter()
-	else
-		vim.api.nvim_command("NERDTreeClose")
-		on_focus_leave()
-	end
+  if not is_sidebar_focused then
+    vim.api.nvim_command("NERDTreeFocus")
+    on_focus_enter()
+  else
+    vim.api.nvim_command("NERDTreeClose")
+    on_focus_leave()
+  end
 end)
 
 vim.keymap.set("n", "<leader>tf", function()
-	vim.api.nvim_command("NERDTreeFind")
-	on_focus_enter()
+  vim.api.nvim_command("NERDTreeFind")
+  on_focus_enter()
 end)
 
 vim.keymap.set("n", "<leader>tr", function()
-	vim.api.nvim_command("NERDTreeCWD")
+  vim.api.nvim_command("NERDTreeCWD")
 end)
 
 vim.keymap.set("n", "<C-x>d", function()
-	vim.api.nvim_command("Oil")
+  vim.api.nvim_command("Oil")
 end)
 
 vim.keymap.set("n", "<leader>ta", function()
-	vim.cmd("tcd %:h")
+  vim.cmd("tcd %:h")
 end)

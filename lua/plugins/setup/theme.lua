@@ -4,11 +4,11 @@ require("lspkind").init {}
 
 local gruvbox = require("gruvbox")
 gruvbox.setup {
-	overrides = {
-		SignColumn = {
-			bg = gruvbox.palette.dark0,
-		},
-	},
+  overrides = {
+    SignColumn = {
+      bg = gruvbox.palette.dark0,
+    },
+  },
 }
 
 vim.g.colors_name = "gruvbox"
@@ -24,5 +24,5 @@ hl(0, "DiagnosticSignInfo", { link = "Normal" })
 local ibl = require("ibl")
 ibl.setup()
 ibl.overwrite {
-	exclude = { filetypes = { "python" } },
+  exclude = { filetypes = { "python" } },
 }

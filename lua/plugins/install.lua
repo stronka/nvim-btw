@@ -29,8 +29,8 @@ Plug("hrsh7th/cmp-nvim-lsp")
 -- Snippets
 Plug("rafamadriz/friendly-snippets")
 Plug(
-	"L3MON4D3/LuaSnip",
-	{ ["tag"] = "v2.4.1", ["do"] = "make install_jsregexp", ["dependencies"] = { "rafamadriz/friendly-snippets" } }
+  "L3MON4D3/LuaSnip",
+  { ["tag"] = "v2.4.1", ["do"] = "make install_jsregexp", ["dependencies"] = { "rafamadriz/friendly-snippets" } }
 )
 Plug("saadparwaiz1/cmp_luasnip")
 
