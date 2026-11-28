@@ -201,6 +201,17 @@ local run_compilation = function(command, interactive)
 		local stdout = vim.uv.new_pipe()
 		local stderr = vim.uv.new_pipe()
 
+    local shell
+    local args
+
+    if vim.fn.has("win32") == 1 then
+      shell = "pwsh.exe"
+      args = { interactive and "-NoLogo" or "-NoLogo", interactive and "-Command" or "-Command", command }
+    else
+      shell = "zsh"
+      args = { interactive and "-ic" or "-c", command }
+    end
+
 		buffer_do(buf, function()
 			vim.api.nvim_buf_set_lines(buf, -1, -1, false, {
 				"[Compilation started at: " .. os.date() .. "]",
@@ -210,8 +221,8 @@ local run_compilation = function(command, interactive)
 
 		local timestamp = os.clock()
 
-		compilation_process_handle, _ = vim.uv.spawn("zsh", {
-			args = { interactive and "-ic" or "-c", command },
+		compilation_process_handle, _ = vim.uv.spawn(shell, {
+			args = args,
 			stdio = { nil, stdout, stderr },
 		}, function(code, _)
 			vim.schedule(function()

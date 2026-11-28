@@ -181,9 +181,18 @@ local lsp_configs = {
 	["ts_ls"] = {},
 	["rust_analyzer"] = {},
 	["clangd"] = {},
+  ["neocmake"] = {}
 }
 
-require("mason").setup()
+local servers = {}
+
+for server_name, _ in pairs(lsp_configs) do
+  table.insert(servers, server_name)
+end
+
+require("mason").setup({
+  ensure_installed = servers,
+})
 
 for server_name, server_conf in pairs(lsp_configs) do
 	local conf = {}
