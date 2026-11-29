@@ -65,6 +65,7 @@ Plug("m4xshen/autoclose.nvim")
 Plug("jake-stewart/multicursor.nvim")
 Plug("michaeljsmith/vim-indent-object")
 Plug("easymotion/vim-easymotion")
+Plug("tpope/vim-surround")
 -- Plug("nvim-orgmode/orgmode")
 
 vim.call("plug#end")
